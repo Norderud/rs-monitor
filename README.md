@@ -1,14 +1,18 @@
-# Auto Clicker (Tkinter + pynput)
+# Text Monitor
 
-A simple desktop auto-clicker for Windows/macOS/Linux.
+A desktop application for extracting text from screen areas using OCR (Optical Character Recognition).
 
-- Adjustable clicks per second (CPS)
-- Click anywhere on screen after pressing Start
-- Press Stop or Escape to stop
+## Features
+
+- **Screen Area Selection**: Select any rectangular area on your screen
+- **Text Extraction**: Extract text from the selected area using Tesseract OCR
+- **Text Display**: View extracted text in a scrollable interface
+- **Cross-platform**: Works on Windows, macOS, and Linux
 
 ## Requirements
 
 - Python 3.9+
+- Tesseract OCR (see OCR_SETUP.md for installation instructions)
 
 ## Install
 
@@ -22,18 +26,25 @@ pip install -r requirements.txt
 ## Run
 
 ```bash
-python autoclicker.py
+python text_monitor.py
 ```
 
 ## Usage
 
-1. Enter desired CPS (clicks per second).
-2. Press Start. The app will wait for your next mouse click anywhere on screen.
-3. After you click, auto-clicking begins at that position.
-4. Press Stop or hit Escape to stop.
+1. **Select Screen Area**: Click "Select Screen Area" and drag to select the region you want to monitor
+2. **Extract Text**: Click "Extract Text" to read text from the selected area
+3. **View Results**: The extracted text appears in the "Extracted Text" section
+4. **Clear Text**: Use "Clear Text" to remove the displayed text
+
+## Modules
+
+- **`text_monitor.py`**: Main application
+- **`area_selector.py`**: Screen area selection functionality
+- **`text_extractor.py`**: OCR text extraction
+- **`clicker_engine.py`**: Standalone autoclicker functionality (extracted)
 
 ## Notes
 
-- Global Escape hotkey works even when the window is not focused.
-- Uses left mouse button for auto-clicking.
-- Cross-platform via `pynput`; on some Linux environments, additional permissions may be required.
+- Requires Tesseract OCR to be installed on your system
+- OCR accuracy depends on text clarity and contrast
+- Works best with high-contrast text on simple backgrounds
